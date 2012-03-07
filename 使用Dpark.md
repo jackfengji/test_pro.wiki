@@ -82,7 +82,7 @@ Dpark提供的另一个概念是[共享变量](#test)，所谓共享是指其可
 3. 如果加上了`-m mesos://master_address`参数，则会使用mesos分布式运行程序     
 `python demo.py -m mesos://master_address`
 
-如果应用脚本有自己的命令行参数时，需要在`dpark.optParser`的基础上进行添加。比如：
+如果应用脚本有自己的命令行参数时，需要在`dpark.optParser`的基础上进行添加，并且需要在初始化`DparkContext`之前进行添加。比如：
 
     from dpark import DparkContext, optParser
     optParser.add_option("-o", "--opt")
