@@ -51,6 +51,7 @@
         for line in open(file_path).readlines():
             if word in line.strip():
                 count += 1
+        print word, 'count:', count
 
 变为Dpark的并行实现就是：
 
