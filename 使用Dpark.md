@@ -37,7 +37,7 @@
 1. 我们新建了一个DparkContext，我们可以在此处规定希望与哪个Mesos主机进行沟通，具体请见[第二部分](http://url)。
 1. 由于普通的变量并不能在并行计算过程当中被共享，所以我们新建了一个累加器来进行统计。
 1. 为了区分累加器和普通的变量，使用add方法代替了操作符+，并且在print的时候，需要使用count.value。
-1. dpark.parallelize(range(0, N), 10)将一个列表变为一个分布式的数据集(RDD)。它接受两个参数，第一个是列表类型，第二个表示是分割的块数。对于这句话来说，Dpark会将这个列表分为10块，并分布式的执行10个任务。
+1. dpark.parallelize(range(0, N), 10)将一个列表变为一个弹性分布式数据集(RDD)。它接受两个参数，第一个是列表类型，第二个表示是分割的块数。对于这句话来说，Dpark会将这个列表分为10块，并分布式的执行10个任务。
 1. RDD的foreach函数接受一个函数作为参数，在进行计算的时候，这个函数及其所需要的闭包(closure)会和RDD的一块数据被序列化后传递到目标机器上进行计算。
 
 
@@ -62,3 +62,8 @@
         f = dpark.textFile(file_path, splitSize=16<<20)
         
         print word, 'count:', f.map(lambda line: line.strip()).filter(lambda line: word in line).count()
+
+1. 这里使用textFile将一个文件变为一个RDD，其中splitSize定义了多大为一块，Dpark会自动将每一行作为一个元素以供之后的各种操作使用，当然这儿的读取文件是惰性的，也就是说只有当你进行一系列变换的时候才会真正的去读取文件。
+1. map的作用是对RDD中的元素进行变换。
+1. filter的作用是对RDD中的元素进行过滤。
+1. count将统计出RDD中一共有多少个元素。
