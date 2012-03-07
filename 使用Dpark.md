@@ -76,7 +76,7 @@ Dpark提供的另一个概念是[共享变量](#test)，所谓共享是指其可
 使用Dpark API编写的程序目前支持三种方式的运行：本机单线程，本机多线程，mesos分布式计算。
 
 
-<h2 id="rdd">RDD</h2>
+<h2 id="wiki-rdd">RDD</h2>
 <table id="rdd">
 <tr>
 <td>test</td>
