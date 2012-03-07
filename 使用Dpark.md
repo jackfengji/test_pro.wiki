@@ -75,9 +75,12 @@ Dpark提供的另一个概念是[共享变量](#test)，所谓共享是指其可
 ## 运行Dpark程序
 使用Dpark API编写的程序目前支持三种方式的运行：本机单线程，本机多线程，mesos分布式计算。你需要通过命令行参数的方式来告诉Dpark采用哪一种方式运行你的程序。
 
-1. 当你不加任何参数运行的时候，默认是本机单线程运行，以方便进行调试，`python demo.py`
-2. 如果加上了`-m process`参数，那么则会使用本机多线程运行，你可以使用`-p 4`来规定希望使用的线程数量，`python demo.py -m process -p 4`
-3. 如果加上了`-m mesos://master_address`参数，则会使用mesos分布式运行程序，`python demo.py -m mesos://master_address`
+1. 当你不加任何参数运行的时候，默认是本机单线程运行，以方便进行调试    
+`python demo.py`
+2. 如果加上了`-m process`参数，那么则会使用本机多线程运行，你可以使用`-p 4`来规定希望使用的线程数量    
+`python demo.py -m process -p 4`
+3. 如果加上了`-m mesos://master_address`参数，则会使用mesos分布式运行程序     
+`python demo.py -m mesos://master_address`
 
 如果应用脚本有自己的命令行参数时，需要在`dpark.optParser`的基础上进行添加。比如：
 
