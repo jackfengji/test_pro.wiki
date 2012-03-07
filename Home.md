@@ -1,7 +1,7 @@
 在这里放一些关于Dpark简单和必要的介绍
 
-## user guide
-##### 下载源代码和安装指导   
+## User Guide
+##### (下载源代码和安装指导)[https://github.com/jackfengji/test_pro/wiki/%E4%B8%8B%E8%BD%BD%E5%92%8C%E5%AE%89%E8%A3%85]   
 1. 如何下载源代码 
 2. 如何安装在mesos上并进行必要的配置
 
