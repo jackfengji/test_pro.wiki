@@ -122,14 +122,12 @@ RDD支持两种类型的并行计算：
 RDD支持的其中一个特别且很重要的变换是缓存(cache)，当你调用了某个RDD的`cache()`函数时，每个计算节点会将其被分配到的计算块的结果缓存在该节点的内存中，下一次需要对这个RDD或者其变换而来的RDD进行操作时，计算节点可以直接从内存中获得该RDD这一块的计算结果，或者重新计算并缓存之。很显然，当某一个RDD会被重复利用时，缓存变换将大大提高计算速度。这个方法对于迭代计算非常有利，在命令行交互执行时也会非常有用。
 
 #### 支持的变换
+###### 所有RDD都支持的变换
 <table>
 <thead>
 <td>变换</td>
 <td>说明</td>
 </thead>
-<tr>
-<td colspan="2">所有RDD都支持的变换</td>
-</tr>
 <tr>
 <td>`map(func)`</td>
 <td>对每一个元素调用func函数，并返回由计算结果组成的RDD</td>
@@ -178,9 +176,13 @@ RDD支持的其中一个特别且很重要的变换是缓存(cache)，当你调�
 <td>`cache()`</td>
 <td>要求self的计算结果被缓存在计算节点中，使得之后的计算更加快速</td>
 </tr>
-<tr>
-<td colspan="2">元素为(key, value)对的RDD支持的变换</td>
-</tr>
+</table>
+###### 元素为(key, value)对的RDD支持的变换
+<table>
+<thead>
+<td>变换</td>
+<td>说明</td>
+</thead>
 <tr>
 <td>`mapValue(func)`</td>
 <td>对self中每个元素的value执行func并返回由`(key, func(value))`组成的RDD，相当于`map(lambda (key, value): (key, func(value)))`</td>
