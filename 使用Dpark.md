@@ -128,7 +128,7 @@ RDD支持的其中一个特别且很重要的变换是缓存(cache)，当你调�
 <td>说明</td>
 </thead>
 <tr>
-<td>所有RDD都支持的变换</td>
+<td colspan="2">所有RDD都支持的变换</td>
 </tr>
 <tr>
 <td>`map(func)`</td>
@@ -175,5 +175,5 @@ RDD支持的其中一个特别且很重要的变换是缓存(cache)，当你调�
 <td>要求self的计算结果被缓存在计算节点中，使得之后的计算更加快速</td>
 </tr>
 <tr>
-<td>元素为(key, value)对的RDD支持的变换</td>
+<td colspan="2">元素为(key, value)对的RDD支持的变换</td>
 </tr>
