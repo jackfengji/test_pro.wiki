@@ -177,3 +177,11 @@ RDD支持的其中一个特别且很重要的变换是缓存(cache)，当你调�
 <tr>
 <td colspan="2">元素为(key, value)对的RDD支持的变换</td>
 </tr>
+<tr>
+<td>`mapValue(func)`</td>
+<td>对self中每个元素的value执行func并返回由`(key, func(value))`组成的RDD，相当于`map(lambda (key, value): (key, func(value)))`</td>
+</tr>
+<tr>
+<td>`flatMapValue(func)`</td>
+<td>对self中的每个元素的value执行func并将其返回的列表中的每个元素变为新RDD中每个元素的value，相当于`flatMap(lambda (key, value): [(key, v) for v in func(value)])`</td>
+</tr>
