@@ -143,6 +143,10 @@ RDD支持的其中一个特别且很重要的变换是缓存(cache)，当你调�
 <td>同map相似，对self中每一个元素调用func函数，将其返回的集合中的每一个元素作为元素组成新的RDD</td>
 </tr>
 <tr>
+<td>`groupBy(func, numSplits)`</td>
+<td>将self中的每个元素value按照func(value)，并将结果相同的value合并，返回由`(func(value), [value])`组成的RDD，`numSplits`规定了结果RDD有多少个块</td>
+</tr>
+<tr>
 <td>`union(rdds)`</td>
 <td>将self和rdds中的其他RDD组成一个新的RDD，新的RDD中的块为self和rdds中的所有块的简单拼接</td>
 </tr>
@@ -167,8 +171,8 @@ RDD支持的其中一个特别且很重要的变换是缓存(cache)，当你调�
 <td>将self中的重复元素去除后的新RDD，类似于`set()`</td>
 </tr>
 <tr>
-<td>`cartesian(other_rdd)`</td>
-<td>笛卡尔乘积，若self中的元素为T，other_rdd中的元素为U，则返回一个由(T, U)元素组成的RDD，大小为size(self) * size(other_rdd)</td>
+<td>`cartesian(rdd)`</td>
+<td>笛卡尔乘积，若self中的元素为T，rdd中的元素为U，则返回一个由(T, U)元素组成的RDD，大小为size(self) * size(rdd)</td>
 </tr>
 <tr>
 <td>`cache()`</td>
@@ -185,3 +189,71 @@ RDD支持的其中一个特别且很重要的变换是缓存(cache)，当你调�
 <td>`flatMapValue(func)`</td>
 <td>对self中的每个元素的value执行func并将其返回的列表中的每个元素变为新RDD中每个元素的value，相当于`flatMap(lambda (key, value): [(key, v) for v in func(value)])`</td>
 </tr>
+<tr>
+<td>`groupByKey(numSplits=20)`</td>
+<td>将self中的元素按key进行合并，返回由`(key, [value])`组成的RDD，其接受一个numSplits参数，规定了返回的RDD有多少个块</td>
+</tr>
+<tr>
+<td>`reduceByKey(func, numSplits=20)`</td>
+<td>将self中的元素按key进行合并，并对合并后的[value]用func进行reduce</td>
+</tr>
+<tr>
+<td>`combineByKey(agg, numSplits=20)`</td>
+<td>将self中的元素按key进行合并，并对value列表用agg进行聚合，agg为一个dpark.dependency.Aggregator对象，具体请查看[例子](https://github.com/jackfengji/test_pro/wiki/Examples)</td>
+</tr>
+<tr>
+<td>`join(rdd)`</td>
+<td>若self中K对应的值为V，有n个，rdd中K对应的值为W，有m个，则返回的新的RDD中K对应的值为(V, W))，共有n*m个</td>
+</tr>
+<tr>
+<td>`groupWith(rdds)`</td>
+<td>若self中的元素为(K, V)，rdds[i]中的元素为(K, W[i])，则返回的新的RDD中的元素为(K, [V], [W[1]], ..., [W[i]])</td>
+</tr>
+<tr>
+<td>`lookup(key)`</td>
+<td>查找某个key对应的所有元素，只能查询合并过的RDD</td>
+</tr>
+</table>
+#### 支持的操作
+<table>
+<thead>
+<td>操作</td>
+<td>说明</td>
+</thead>
+<tr>
+<td>`first()`</td>
+<td>返回第一个元素</td>
+</tr>
+<tr>
+<td>`take(n)`</td>
+<td>返回前n个元素组成的列表</td>
+</tr>
+<tr>
+<td>`count()`</td>
+<td>返回一共有多少个元素</td>
+</tr>
+<tr>
+<td>`collect()`</td>
+<td>返回所有元素组成的列表list</td>
+</tr>
+<tr>
+<td>`collectAsMap()`</td>
+<td>等于dict(self.collect())</td>
+</tr>
+<tr>
+<td>`reduce(func)`</td>
+<td>用func函数对self中的元素进行聚合，func应该接受两个参数并返回一个，而且其应该是可以迭代的，例如add，the function should be associative so that it can be computed correctly in parallel</td>
+</tr>
+<tr>
+<td>`reduceByKeyToDriver(func)`</td>
+<td></td>
+</tr>
+<tr>
+<td>`saveAsTextFile(dir, overwrite=False)`</td>
+<td>将self中的每一块保存为一个文本文件，其中每个元素为文件的一行，所以必须保证每个元素都是一个字符串</td>
+</tr>
+<tr>
+<td>`foreach(func)`</td>
+<td>对每个元素执行func函数，无返回值，通常和累加器搭配使用</td>
+</tr>
+</table>
