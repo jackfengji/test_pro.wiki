@@ -52,7 +52,7 @@ Dpark提供的另一个概念是[共享变量](#test)，所谓共享是指其可
 
     def word_count(file_path, word):
         count = 0
-        for line in open(file_path).readlines():
+        for line in open(file_path):
             if word in line.strip():
                 count += 1
         print word, 'count:', count
