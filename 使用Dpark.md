@@ -79,8 +79,8 @@ Dpark提供的另一个概念是[共享变量](#test)，所谓共享是指其可
 `python demo.py`
 2. 如果加上了`-m process`参数，那么则会使用本机多进程运行，你可以使用`-p 4`来规定希望使用的进程数量    
 `python demo.py -m process -p 4`
-3. 如果加上了`-m mesos://master_address`参数，则会使用mesos分布式运行程序     
-`python demo.py -m mesos://master_address`
+3. 如果加上了`-m mesos://HOST:PORT`参数，则会使用mesos分布式运行程序     
+`python demo.py -m mesos://HOST:PORT`
 
 如果应用脚本有自己的命令行参数时，需要在`dpark.optParser`的基础上进行添加，并且需要在初始化`DparkContext`之前进行添加。比如：
 
@@ -89,7 +89,19 @@ Dpark提供的另一个概念是[共享变量](#test)，所谓共享是指其可
     dpark = DparkContext()
     options, args = optParser.parse_args()
 
-## RDD
+## Resilient Distributed Dataset (RDD)
+Dpark的核心概念就是使用RDD，RDD是一种支持容错的、可进行并行操作和变换的元素集合。一个RDD由多个块(Split)组成，而块是并行计算过程中的基本单位。
+目前Dpark支持两种形式的数据源：       
+1. 并行化的数据集：即将一个普通的Python数据集合（例如list）拆分成若干块后组成一个RDD。
+1. 存储在分布式文件系统上的单个或多个文件：即将一个普通的文件按行拆分成若干块之后组成一个RDD，目前支持文本文件格式和CSV文件格式。
+
+以上通过两种数据源生成的RDD以及其通过并行的计算得到的新的RDD都支持相同的操作和变换。      
+#### 并行化的数据集
+并行化的数据集可以通过调用`DparkContext`的`parallelize`函数得到     
+`rdd = ctx.parallelize(seq, numSlices)`    
+其中第二个参数numSlices表示seq将被拆分成的块数，如上所述，Dpark会把每一块作为一个任务分配给集群进行运算。通常情况下，你应该为mesos集群上的每个CPU分配2-4个任务。numSlices有默认值，是根据你运行模式的不同而决定的。
+#### 分布式文件系统
+
 <table id="rdd">
 <tr>
 <td>test</td>
