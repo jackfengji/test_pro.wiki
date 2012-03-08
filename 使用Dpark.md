@@ -90,12 +90,12 @@ Dpark提供的另一个概念是[共享变量](#test)，所谓共享是指其可
     options, args = optParser.parse_args()
 
 ## Resilient Distributed Dataset (RDD)
-Dpark的核心概念就是使用RDD，RDD是一种支持容错的、可进行并行操作和变换的元素集合。一个RDD由多个块(Split)组成，而块是并行计算过程中的基本单位。
+Dpark的核心概念就是使用RDD，RDD是一种支持容错的、可进行并行计算的元素集合。一个RDD由多个块(Split)组成，而块是并行计算过程中的基本单位。
 目前Dpark支持两种形式的数据源：       
 1. 并行化的数据集：即将一个普通的Python数据集合（例如list）拆分成若干块后组成一个RDD。
 1. 存储在分布式文件系统上的单个或多个文件：即将一个普通的文件按行拆分成若干块之后组成一个RDD，目前支持文本文件格式和CSV文件格式。
 
-以上通过两种数据源生成的RDD以及其通过并行的计算得到的新的RDD都支持相同的操作和变换。      
+以上通过两种数据源生成的RDD以及其通过并行计算得到的新的RDD都支持相同的操作和变换。      
 #### 并行化的数据集
 并行化的数据集可以通过调用`DparkContext`的`parallelize`函数得到     
 `rdd = ctx.parallelize(seq, numSlices)`    
@@ -103,11 +103,43 @@ Dpark的核心概念就是使用RDD，RDD是一种支持容错的、可进行并
 #### 分布式文件系统
 Dpark可以从存储在分布式文件系统中的一个或多个文件来得到RDD，目前支持的文件格式有文本文件和CSV文件，未来将会加入更多格式的文件支持，如MySQL，当然你可以自己仿照dpark/rdd.py中`TextFileRDD`来实现对应的RDD。     
 ###### 文本文件RDD
-`text_rdd = ctx.textFile('data.txt', splitSize=64<<20)`     
+`text_rdd = ctx.textFile('data.txt', splitSize=64<<20)`   
+  
 创建出来的RDD中每个元素为源文件中的一行，包含回车符在内。`splitSize`这个参数规定了RDD中每一块(Split)的大小，默认为64M。
 ###### CSV文件RDD
-`csv_rdd = ctx.csvFile('data.csv', splitSize=32<<20, dialect='excel')`     
+`csv_rdd = ctx.csvFile('data.csv', splitSize=32<<20, dialect='excel')`    
+ 
 创建出来的RDD中每个元素为源文件中每一行分割后生成的数组。csvFile同样接受splitSize这个参数，另外，它还接受`dialect`参数，用以规定源csv文件使用哪种符号进行分割，具体请参见[csv.reader](http://docs.python.org/library/csv.html#csv.reader)，默认使用逗号('excel')分割。
+
+## RDD支持的并行计算
+RDD支持两种类型的并行计算：
+
++ 变换：将现有的RDD变为另一个RDD，比如`map`, `filter`
++ 操作：对现有的RDD进行聚合运算并立即将结果返回给主程序，不如`reduce`, `count`
+
+所有RDD支持的变换都是惰性的，当调用变换函数如`map`时，并没有立即执行对应的计算，而是生成了一个携带足够计算信息的新的RDD（例如包含了源RDD和变换函数等），只有当RDD需要将某个操作的结果返回主程序时，它才会真正开始计算。这样做有两个好处：1. 提高效率，Dpark可以自动的合并多个变换同时运行，以最大程度的减少数据传输过程；2. 容错，当某块的计算失败时，RDD拥有足够的信息来重新开始计算。
+
+RDD支持的其中一个特别且很重要的变换是缓存(cache)，当你调用了某个RDD的`cache()`函数时，每个计算节点会将其被分配到的计算块的结果缓存在该节点的内存中，下一次需要对这个RDD或者其变换而来的RDD进行操作时，计算节点可以直接从内存中获得该RDD这一块的计算结果，或者重新计算并缓存之。很显然，当某一个RDD会被重复利用时，缓存变换将大大提高计算速度。这个方法对于迭代计算非常有利，在命令行交互执行时也会非常有用。
+
+目前支持的变换和操作：
+#### 变换
+<table>
+<thead>
+<td>变换</td>
+<td>说明</td>
+</thead>
+<tr>
+<td>`map(func)`</td>
+<td>对RDD中每一个元素调用func函数，并返回由计算结果组成的RDD</td>
+</tr>
+<tr>
+<td>`filter(func)`</td>
+<td>对RDD中的每一个元素调用func函数，并返回那些结果为True的元素组成的RDD</td>
+</tr>
+<tr>
+<td>`flatMap(func)`</td>
+<td></td>
+</tr>
 
 <table id="rdd">
 <tr>
