@@ -101,6 +101,13 @@ Dpark的核心概念就是使用RDD，RDD是一种支持容错的、可进行并
 `rdd = ctx.parallelize(seq, numSlices)`    
 其中第二个参数numSlices表示seq将被拆分成的块数，如上所述，Dpark会把每一块作为一个任务分配给集群进行运算。通常情况下，你应该为mesos集群上的每个CPU分配2-4个任务。numSlices有默认值，是根据你运行模式的不同而决定的。
 #### 分布式文件系统
+Dpark可以从存储在分布式文件系统中的一个或多个文件来得到RDD，目前支持的文件格式有文本文件和CSV文件，未来将会加入更多格式的文件支持，如MySQL，当然你可以自己仿照dpark/rdd.py中`TextFileRDD`来实现对应的RDD。     
+###### 文本文件RDD
+`text_rdd = ctx.textFile('data.txt', splitSize=64<<20)`     
+创建出来的RDD中每个元素为源文件中的一行，包含回车符在内。`splitSize`这个参数规定了RDD中每一块(Split)的大小，默认为64M。
+###### CSV文件RDD
+`csv_rdd = ctx.csvFile('data.csv', splitSize=32<<20, dialect='excel')`     
+创建出来的RDD中每个元素为源文件中每一行分割后生成的数组。csvFile同样接受splitSize这个参数，另外，它还接受`dialect`参数，用以规定源csv文件使用哪种符号进行分割，具体请参见[csv.reader](http://docs.python.org/library/csv.html#csv.reader)，默认使用逗号('excel')分割。
 
 <table id="rdd">
 <tr>
