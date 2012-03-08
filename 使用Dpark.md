@@ -121,28 +121,59 @@ RDD支持两种类型的并行计算：
 
 RDD支持的其中一个特别且很重要的变换是缓存(cache)，当你调用了某个RDD的`cache()`函数时，每个计算节点会将其被分配到的计算块的结果缓存在该节点的内存中，下一次需要对这个RDD或者其变换而来的RDD进行操作时，计算节点可以直接从内存中获得该RDD这一块的计算结果，或者重新计算并缓存之。很显然，当某一个RDD会被重复利用时，缓存变换将大大提高计算速度。这个方法对于迭代计算非常有利，在命令行交互执行时也会非常有用。
 
-目前支持的变换和操作：
-#### 变换
+#### 支持的变换
 <table>
 <thead>
 <td>变换</td>
 <td>说明</td>
 </thead>
 <tr>
+<td>所有RDD都支持的变换</td>
+</tr>
+<tr>
 <td>`map(func)`</td>
-<td>对RDD中每一个元素调用func函数，并返回由计算结果组成的RDD</td>
+<td>对每一个元素调用func函数，并返回由计算结果组成的RDD</td>
 </tr>
 <tr>
 <td>`filter(func)`</td>
-<td>对RDD中的每一个元素调用func函数，并返回那些结果为True的元素组成的RDD</td>
+<td>对self中每一个元素调用func函数，并返回那些结果为True的元素组成的RDD</td>
 </tr>
 <tr>
 <td>`flatMap(func)`</td>
-<td></td>
+<td>同map相似，对self中每一个元素调用func函数，将其返回的集合中的每一个元素作为元素组成新的RDD</td>
 </tr>
-
-<table id="rdd">
 <tr>
-<td>test</td>
+<td>`union(rdds)`</td>
+<td>将self和rdds中的其他RDD组成一个新的RDD，新的RDD中的块为self和rdds中的所有块的简单拼接</td>
 </tr>
-</table>
+<tr>
+<td>`__slice__(i, j)`</td>
+<td>将self的块数组中的一部分组成新的RDD，相当于`rdd._splits[i:j]`</td>
+</tr>
+<tr>
+<td>`glom()`</td>
+<td>将self中的每一块作为一个元素，并组合成一个新的RDD后返回</td>
+</tr>
+<tr>
+<td>`mapPartition(func)`</td>
+<td>对self中每一块调用func函数，并将其结果组成一个新的RDD</td>
+</tr>
+<tr>
+<td>`pipe(command)`</td>
+<td>将self中的每一块作为一个输入流传递给command命令，并将结果变成新的块，从而组成新的RDD</td>
+</tr>
+<tr>
+<td>`uniq()`</td>
+<td>将self中的重复元素去除后的新RDD，类似于`set()`</td>
+</tr>
+<tr>
+<td>`cartesian(other_rdd)`</td>
+<td>笛卡尔乘积，若self中的元素为T，other_rdd中的元素为U，则返回一个由(T, U)元素组成的RDD，大小为size(self) * size(other_rdd)</td>
+</tr>
+<tr>
+<td>`cache()`</td>
+<td>要求self的计算结果被缓存在计算节点中，使得之后的计算更加快速</td>
+</tr>
+<tr>
+<td>元素为(key, value)对的RDD支持的变换</td>
+</tr>
