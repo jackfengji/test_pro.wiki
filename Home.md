@@ -8,7 +8,7 @@ Dpark的计算模型是基于两个中心思想的：对分布式数据集的并
 1. 如何下载源代码 
 2. 如何安装在mesos上并进行必要的配置
 
-##### 使用Dpark   
+##### [使用Dpark](https://github.com/jackfengji/test_pro/wiki/%E4%BD%BF%E7%94%A8Dpark)   
 
 1. 一些简单的例子，例如：计算PI、word count等，希望能使用到基本的parallelize, textFile, filter, map, reduce   
 1. 如何在本机、多线程、mesos上运行dpark程序   
