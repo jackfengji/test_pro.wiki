@@ -10,12 +10,11 @@ Dpark的计算模型是基于两个中心思想的：对分布式数据集的并
 
 ##### [使用Dpark](https://github.com/jackfengji/test_pro/wiki/%E4%BD%BF%E7%94%A8Dpark)   
 
-1. 一些简单的例子，例如：计算PI、word count等，希望能使用到基本的parallelize, textFile, filter, map, reduce   
+1. 初识Dpark    
 1. 如何在本机、多线程、mesos上运行dpark程序   
-1. 对RDD支持的api的说明   
-1. 其他：例如logging，profile，序列化对象，Accumulator，broadcast, Aggeregator   
-1. 针对api的例子：flatMap, union, cache, groupByKey, combineByKey, reduceByKey, collect, collectAsMap, count, foreach, saveAsTextFile, 可使用的例子有高级版word count、session活动统计   
-
+1. 弹性分布式数据集(RDD)   
+1. 共享变量    
+1. [Examples](https://github.com/jackfengji/test_pro/wiki/Examples)   
 
 ## developer guide
 ##### Dpark的原理    
