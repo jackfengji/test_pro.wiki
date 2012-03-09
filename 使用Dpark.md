@@ -89,7 +89,7 @@ Dpark提供的另一个概念是[共享变量](#test)，所谓共享是指其可
     dpark = DparkContext()
     options, args = optParser.parse_args()
 
-## Resilient Distributed Dataset (RDD)
+## 弹性分布式数据集 (RDD)
 Dpark的核心概念就是使用RDD，RDD是一种支持容错的、可进行并行计算的元素集合。一个RDD由多个块(Split)组成，而块是并行计算过程中的基本单位。
 目前Dpark支持两种形式的数据源：       
 1. 并行化的数据集：即将一个普通的Python数据集合（例如list）拆分成若干块后组成一个RDD。
