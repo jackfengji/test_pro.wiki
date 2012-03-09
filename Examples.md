@@ -1,8 +1,10 @@
 ### word count最简单版本
-有一堆文件，每一行是一个word，统计一共有多少个word，重复算作多次
+有一堆文件，每一行是一个word，统计一共有多少个word
 
     words = ctx.textFile(file_path, splitSize=32<<20)
-    return words.count()
+    return words.count() # 重复算作多次
+    
+    return words.uniq().count() # 重复算作一次
 
 ### 升级版一
 有一堆文件，每一行是一些word，word之间以','隔开，统计一共有多少个word，重复算作多次
