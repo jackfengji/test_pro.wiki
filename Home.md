@@ -14,9 +14,9 @@ Dpark的计算模型是基于两个中心思想的：对分布式数据集的并
 1. 如何在本机、多线程、mesos上运行dpark程序   
 1. 弹性分布式数据集(RDD)   
 1. 共享变量    
+1. Dpark的优缺点以及适用范围等
 1. [Examples](https://github.com/jackfengji/test_pro/wiki/Examples)   
 
 ## developer guide
-##### Dpark的原理    
-##### RDD背后的一些原理以及如何拓展RDD支持的操作
-##### 如何拓展Dpark使其支持mesos之外的框架
+##### RDD的原理  
+##### Dpark的任务调度机制
