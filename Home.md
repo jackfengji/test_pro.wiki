@@ -14,11 +14,10 @@ Dpark的计算模型是基于两个中心思想的：对分布式数据集的并
 1. 如何在本机、多线程、mesos上运行dpark程序   
 1. 弹性分布式数据集(RDD)   
 1. 共享变量    
-1. Dpark的优缺点以及适用范围等
 1. [Examples](https://github.com/jackfengji/test_pro/wiki/Examples)   
 
 ## developer guide
-##### RDD的原理  
+##### [RDD的原理](https://github.com/jackfengji/test_pro/wiki/RDD%E7%9A%84%E5%8E%9F%E7%90%86)  
 ##### Dpark的任务调度机制
 ##### 共享变量的实现
 ##### Dpark和Spark的区别
