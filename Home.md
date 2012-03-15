@@ -20,4 +20,5 @@ Dpark的计算模型是基于两个中心思想的：对分布式数据集的并
 ## developer guide
 ##### RDD的原理  
 ##### Dpark的任务调度机制
+##### 共享变量的实现
 ##### Dpark和Spark的区别
