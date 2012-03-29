@@ -248,7 +248,7 @@ RDD支持的其中一个特别且很重要的变换是缓存(cache)，当你调�
 </tr>
 <tr>
 <td>`reduceByKeyToDriver(func)`</td>
-<td></td>
+<td>相比reduceByKey而言，这个函数让你能够更多的控制reduce的过程，func函数应该有两个参数，第一个参数是某个key之前所有value的reduce结果或者第一个value，第二个参数是一个新的value</td>
 </tr>
 <tr>
 <td>`saveAsTextFile(dir, overwrite=False)`</td>
