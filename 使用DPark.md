@@ -154,7 +154,7 @@ RDD支持的其中一个特别且很重要的变换是缓存(cache)，当你调�
 </tr>
 <tr>
 <td>`glom()`</td>
-<td>将self中的每一块作为一个元素，并组合成一个新的RDD后返回</td>
+<td>相当于 mapPartition(lambda x: [x]), 即把原来 RDD 中的每个 Split 变成新的 RDD 中的一个元素。</td>
 </tr>
 <tr>
 <td>`mapPartition(func)`</td>
