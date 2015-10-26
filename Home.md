@@ -22,4 +22,3 @@ DPark的计算模型是基于两个中心思想的：对分布式数据集的并
 ##### 3. [共享变量的实现](https://github.com/jackfengji/test_pro/wiki/%E5%85%B1%E4%BA%AB%E5%8F%98%E9%87%8F%E7%9A%84%E5%AE%9E%E7%8E%B0)
 ##### 4. [DPark和Spark的区别](https://github.com/jackfengji/test_pro/wiki/DPark%E5%92%8CSpark%E7%9A%84%E5%8C%BA%E5%88%AB)
 
-鹅鹅鹅鹅鹅鹅
